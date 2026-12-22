@@ -1,0 +1,25 @@
+{
+  "name": "web-ui-testing",
+  "version": "0.1.0",
+  "private": true,
+  "description": "UI test automation for https://automationexercise.com/ with Playwright and TypeScript",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --project=chromium --grep @smoke",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{ts,mjs,json}\"",
+    "format:check": "prettier --check \"**/*.{ts,mjs,json}\""
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0"
+  }
+}

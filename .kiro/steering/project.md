@@ -14,9 +14,19 @@ UI-only Playwright test automation for https://automationexercise.com/. Authorit
 - Chat replies stay Hungarian unless asked otherwise.
 - Planned: a CI step that fails on Hungarian accented letters in tracked files.
 
-## Stack (versions to be pinned after scaffold)
+## Stack
 
-Node.js LTS, TypeScript, Playwright Test, `@axe-core/playwright`, ESLint, Prettier, GitHub Actions. Avoid extra dependencies and explain each new one.
+| Component | Version |
+|---|---|
+| Node.js (via nvm) | 26.15.1 LTS |
+| npm | 11.21.3 |
+| @playwright/test | 1.66.1 |
+| @axe-core/playwright | 4.14.1 |
+| TypeScript | 6.0.3 |
+| ESLint, typescript-eslint | 10.17.0, 8.77.0 |
+| Prettier | 3.10.3 |
+
+Dependencies are pinned exactly. Avoid extra dependencies and explain each new one. In bash tool calls load nvm first: `. ~/.nvm/nvm.sh`.
 
 ## Structure (planned)
 
@@ -32,7 +42,17 @@ docs/             test-strategy.md, test-cases/, test-plan.md, test-coverage.md,
 
 ## Commands
 
-To be filled after scaffold. Use only scripts defined in `package.json`.
+Use only scripts defined in `package.json`.
+
+```bash
+npm ci                      # install from the lockfile
+npx playwright install      # browsers (CI: add --with-deps)
+npm test                    # all tests, all browser projects
+npm run test:smoke          # Chromium, @smoke
+npx playwright test <file> --project=chromium   # one file while iterating
+npm run typecheck && npm run lint && npm run format:check
+npm run format              # write Prettier formatting
+```
 
 ## Git workflow
 
