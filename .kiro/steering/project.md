@@ -1,0 +1,67 @@
+# Web UI Testing: Project Steering
+
+UI-only Playwright test automation for https://automationexercise.com/. Authority: `docs/test-strategy.md`.
+
+## Location
+
+- Working root: `/home/milan/kiro/web_UI_testing/`
+- GitHub: `git@github.com:matyusmilan/web-ui-testing.git` (private, `matyusmilan`), SSH auth
+- Branch: `main`. Backlog: GitHub issues (label `priority: low` for later work)
+
+## Language
+
+- Everything in the repository is English: docs, code, comments, identifiers, test names, commit messages, workflow files.
+- Chat replies stay Hungarian unless asked otherwise.
+- Planned: a CI step that fails on Hungarian accented letters in tracked files.
+
+## Stack (versions to be pinned after scaffold)
+
+Node.js LTS, TypeScript, Playwright Test, `@axe-core/playwright`, ESLint, Prettier, GitHub Actions. Avoid extra dependencies and explain each new one.
+
+## Structure (planned)
+
+```
+tests/            specs (<feature>.spec.ts), seed.spec.ts
+  fixtures/       custom fixtures
+  page-objects/   page objects, components/
+  helpers/        stateless helpers, data factories
+docs/             test-strategy.md, test-cases/, test-plan.md, test-coverage.md, risk-assessment.md
+.kiro/            steering, skills, agents
+.github/          workflows, dependabot.yml
+```
+
+## Commands
+
+To be filled after scaffold. Use only scripts defined in `package.json`.
+
+## Git workflow
+
+- Conventional commits: `feat:`, `fix:`, `test:`, `docs:`, `chore:`, `ci:`, `refactor:`, `style:`. Small, logical commits. Never `--no-verify`.
+- Commit and push only after the user approves. Agents never commit or push.
+- Until CI exists, work on `main`. Once CI exists, use feature branches and pull requests (Strategy section 18.1).
+- Never delete existing data or files without asking.
+
+## Dependencies
+
+- Never edit `package-lock.json` by hand.
+- Fix a vulnerable dependency by updating it, not by ignoring the finding (`npm audit` in CI).
+- Dependabot weekly for `npm` and `github-actions`.
+
+## CI layout
+
+- Every job starts with checkout and one shared setup (composite action). Do not repeat setup steps.
+- Every test job uploads its report and traces as artifacts. Set retention days.
+- Lint, type check and tests run as separate jobs. CI never needs Kiro, MCP or AI credentials (Strategy 9.6).
+- A new test must be safe to run in parallel.
+
+## Documentation
+
+- Update docs together with the change that makes them stale: strategy, test cases, coverage, risks.
+- Known limits and application defects go to `docs/` or GitHub issues, not into code comments.
+- Where a new test goes: the lowest scope that can fail for the right reason.
+
+## Known problems
+
+| Problem | Solution |
+|---|---|
+| (none yet) | |

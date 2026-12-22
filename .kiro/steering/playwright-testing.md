@@ -42,6 +42,10 @@ Authority: `docs/test-strategy.md` first, then this file. The `playwright-best-p
 - Use `test.extend` for custom page objects
 - Resources with setup and teardown are fixtures. Stateless utilities are helpers
 - No API calls for setup or cleanup. Use the UI
+- Arrange with fixtures, act through page objects, assert in the test. Page objects do not assert the behavior under test
+- No test-file-local helpers or hard-coded payloads. Use fixtures and factories
+- Never number test data by hand or reuse a fixed email when the value is not what the test is about
+- Refactoring tests: keep test names. Compare `npx playwright test --list` before and after
 
 ## Isolation
 
