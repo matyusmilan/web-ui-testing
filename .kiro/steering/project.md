@@ -31,7 +31,7 @@ Dependencies are pinned exactly. Avoid extra dependencies and explain each new o
 ## Structure (planned)
 
 ```
-tests/            specs (<feature>.spec.ts), seed.spec.ts
+tests/            seed.spec.ts, <area>/<ID>-<slug>.spec.ts (one test per file)
   fixtures/       custom fixtures
   page-objects/   page objects, components/
   helpers/        stateless helpers, data factories

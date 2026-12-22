@@ -5,7 +5,32 @@ tools:
   - read
   - write
   - shell
-  - "@playwright"
+  - "@playwright-test/generator_setup_page"
+  - "@playwright-test/generator_read_log"
+  - "@playwright-test/generator_write_test"
+  - "@playwright-test/browser_navigate"
+  - "@playwright-test/browser_navigate_back"
+  - "@playwright-test/browser_snapshot"
+  - "@playwright-test/browser_click"
+  - "@playwright-test/browser_hover"
+  - "@playwright-test/browser_type"
+  - "@playwright-test/browser_fill_form"
+  - "@playwright-test/browser_select_option"
+  - "@playwright-test/browser_check"
+  - "@playwright-test/browser_uncheck"
+  - "@playwright-test/browser_press_key"
+  - "@playwright-test/browser_wait_for"
+  - "@playwright-test/browser_handle_dialog"
+  - "@playwright-test/browser_file_upload"
+  - "@playwright-test/browser_tabs"
+  - "@playwright-test/browser_resize"
+  - "@playwright-test/browser_generate_locator"
+  - "@playwright-test/browser_verify_element_visible"
+  - "@playwright-test/browser_verify_text_visible"
+  - "@playwright-test/browser_verify_list_visible"
+  - "@playwright-test/browser_verify_value"
+  - "@playwright-test/browser_console_messages"
+  - "@playwright-test/browser_close"
 includeMcpJson: true
 includePowers: false
 permissions:
@@ -60,7 +85,7 @@ Before generating code:
 - Check whether reusable page objects, components, fixtures, or utilities already exist.
 - Check whether an equivalent test is already implemented.
 - Check that the project is scaffolded (`package.json`, Playwright config). If it is not, stop and report. Use only the scripts defined in `package.json`. Do not invent script names.
-- If `tests/seed.spec.ts` exists, use it as the pattern for fixtures and setup.
+- Use the `Seed` file named in the test case (normally `tests/seed.spec.ts`) as the pattern for fixtures and setup.
 
 # Design principles
 
@@ -76,8 +101,10 @@ Follow the hybrid architecture from strategy section 8.2.
 
 Every automated test:
 
+- Lives alone in its own file `tests/<area>/<ID>-<slug>.spec.ts`. Inside it, `test.describe` is named after the functional area.
 - Has a title containing the test case ID, for example `PUB-001: Register user`.
-- Carries the traceability comments `// test-case: <ID>` and `// spec: <path to the test case file>`.
+- Carries the traceability comments `// test-case: <ID>`, `// spec: <path to the test case file>` and `// seed: <seed file>`.
+- Has a comment with the step text before each step. Do not duplicate comments when a step needs several actions.
 - Uses the tags listed on the test case.
 - Represents one coherent scenario and is independent of other tests.
 - Has deterministic setup and cleanup (through the UI).
@@ -92,7 +119,15 @@ Browser and viewport coverage follows the test case and strategy section 11. Do 
 
 # Using Playwright MCP
 
-Locators and assertions must be verified live against the application through Playwright MCP before they are accepted.
+Browser tools come from the `playwright-test` MCP server. For each test case:
+
+1. Call `generator_setup_page` with the test case steps as the plan, the `Seed` file, and project `chromium`.
+2. Execute every step live with the browser tools. Check each expected result with a `browser_verify_*` tool. Locators and assertions must be verified against the application before they are accepted.
+3. Call `generator_read_log` and use the recorded locators and actions as input.
+4. Restructure the code to the project architecture (page objects, components, fixtures, factories). The raw log is not the final code.
+5. Write the test file with `generator_write_test`. Create or update page objects and fixtures with the normal file tools.
+
+Prefer snapshots over screenshots.
 
 Distinguish between:
 

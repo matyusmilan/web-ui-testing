@@ -5,7 +5,24 @@ tools:
   - read
   - write
   - shell
-  - "@playwright"
+  - "@playwright-test/test_run"
+  - "@playwright-test/test_list"
+  - "@playwright-test/test_debug"
+  - "@playwright-test/browser_snapshot"
+  - "@playwright-test/browser_generate_locator"
+  - "@playwright-test/browser_navigate"
+  - "@playwright-test/browser_click"
+  - "@playwright-test/browser_type"
+  - "@playwright-test/browser_fill_form"
+  - "@playwright-test/browser_select_option"
+  - "@playwright-test/browser_press_key"
+  - "@playwright-test/browser_wait_for"
+  - "@playwright-test/browser_resize"
+  - "@playwright-test/browser_take_screenshot"
+  - "@playwright-test/browser_console_messages"
+  - "@playwright-test/browser_network_requests"
+  - "@playwright-test/browser_network_request"
+  - "@playwright-test/browser_close"
 includeMcpJson: true
 includePowers: false
 permissions:
@@ -67,7 +84,7 @@ Inspect the test title and test case ID, error message, stack trace, failed asse
 
 ## 2. Reproduce
 
-Use the narrowest relevant test command first, in the same browser and viewport where the failure occurred. Use Playwright MCP (the `playwright` server) to inspect current application behavior when useful. A browser observation does not necessarily reproduce the conditions of a previous CI failure.
+Use the narrowest relevant test run first (`test_run` with a single file and project, or the equivalent `package.json` script), in the same browser and viewport where the failure occurred. Use `test_debug` to pause the failing test at the error, then inspect the page with `browser_snapshot`, `browser_console_messages` and `browser_network_requests`. Use `browser_generate_locator` to find a stable locator. Prefer snapshots over screenshots. The browser tools come from the `playwright-test` MCP server. A browser observation does not necessarily reproduce the conditions of a previous CI failure.
 
 ## 3. Identify the root cause
 

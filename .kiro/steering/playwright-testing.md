@@ -10,8 +10,10 @@ Authority: `docs/test-strategy.md` first, then this file. The `playwright-best-p
 ## Test structure
 
 - All test files go in `tests/` directory
-- Use `test.describe` for grouping related tests
-- Name files as `<feature>.spec.ts`
+- One test per file: `tests/<area>/<ID>-<slug>.spec.ts`, for example `tests/registration/PUB-001-register-user.spec.ts`
+- `<area>` is the functional area of the test case file in `docs/test-cases/`
+- `test.describe` is named after the functional area. The test title starts with the test case ID
+- `tests/seed.spec.ts` is the seed test for the Playwright agents. Do not delete it
 - Shared code layout:
   - `tests/fixtures/` custom fixtures (`test.extend`)
   - `tests/page-objects/` page objects, `tests/page-objects/components/` component objects

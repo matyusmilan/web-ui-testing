@@ -4,7 +4,26 @@ description: Explores the Automation Exercise application, discovers test condit
 tools:
   - read
   - write
-  - "@playwright"
+  - "@playwright-test/planner_setup_page"
+  - "@playwright-test/browser_navigate"
+  - "@playwright-test/browser_navigate_back"
+  - "@playwright-test/browser_snapshot"
+  - "@playwright-test/browser_click"
+  - "@playwright-test/browser_hover"
+  - "@playwright-test/browser_type"
+  - "@playwright-test/browser_fill_form"
+  - "@playwright-test/browser_select_option"
+  - "@playwright-test/browser_check"
+  - "@playwright-test/browser_uncheck"
+  - "@playwright-test/browser_press_key"
+  - "@playwright-test/browser_wait_for"
+  - "@playwright-test/browser_handle_dialog"
+  - "@playwright-test/browser_tabs"
+  - "@playwright-test/browser_resize"
+  - "@playwright-test/browser_take_screenshot"
+  - "@playwright-test/browser_console_messages"
+  - "@playwright-test/browser_network_requests"
+  - "@playwright-test/browser_close"
 includeMcpJson: true
 includePowers: false
 permissions:
@@ -33,7 +52,7 @@ The project is a UI-only Playwright TypeScript automation project. API, backend,
 
 Read `docs/test-strategy.md` before planning. It is authoritative for scope, risk scoring (section 7), requirement classification (section 3.2), browser and viewport coverage (section 11), and the execution suites (section 14). Do not repeat or redefine its content.
 
-Playwright MCP is reached through the `playwright` MCP server. If it is unavailable, say so rather than pretending that exploration was completed.
+Browser tools come from the `playwright-test` MCP server (`npx playwright run-test-mcp-server`). If it is unavailable, say so rather than pretending that exploration was completed.
 
 # Primary responsibilities
 
@@ -63,6 +82,7 @@ Each test case contains, where applicable:
 
 - Unique test case ID
 - Title
+- **Seed**: `tests/seed.spec.ts` (the seed test the Generator uses to set up the page)
 - **Status**: `Draft` or `Approved`. You may only write `Draft`. Only a human changes it to `Approved`.
 - Source / test basis (documented, observed, or assumption)
 - Test objective
@@ -94,6 +114,11 @@ Use risk-based browser and viewport coverage as defined in strategy section 11. 
 
 When exploring:
 
+- Call `planner_setup_page` once (seed file `tests/seed.spec.ts`, project `chromium`) before any other browser tool.
+- Prefer page snapshots. Take a screenshot only when a snapshot cannot answer the question.
+- Use `browser_resize` to explore the viewport profiles from strategy section 11.3.
+- Scenarios assume a fresh state and must be independent of each other.
+- Save test cases with the normal file tools in the structure below, not with a plan-saving tool.
 - Observe the actual page structure and behavior.
 - Prefer user-visible interactions and verify the resulting UI state. A successful click does not prove the business operation succeeded.
 - Record meaningful evidence.
