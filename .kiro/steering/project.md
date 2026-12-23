@@ -58,7 +58,9 @@ npm run format              # write Prettier formatting
 
 - Conventional commits: `feat:`, `fix:`, `test:`, `docs:`, `chore:`, `ci:`, `refactor:`, `style:`. Small, logical commits. Never `--no-verify`.
 - Commit and push only after the user approves. Agents never commit or push.
-- Until CI exists, work on `main`. Once CI exists, use feature branches and pull requests (Strategy section 18.1).
+- CI exists. Every change goes on a feature branch (`<type>/<slug>`, for example `ci/pages-report`) and into `main` through a pull request. `main` must always be working. Do not push to `main` directly.
+- Merge pull requests with **rebase** (linear history, commits stay separate): `gh pr merge <n> --rebase --delete-branch`. Never squash or create merge commits. Merge only after the checks are green and the user approves.
+- After a merge: switch to `main`, `git pull --ff-only`, `git fetch --prune`.
 - Never delete existing data or files without asking.
 
 ## Dependencies
@@ -73,6 +75,8 @@ npm run format              # write Prettier formatting
 - Every test job uploads its report and traces as artifacts. Set retention days.
 - Lint, type check and tests run as separate jobs. CI never needs Kiro, MCP or AI credentials (Strategy 9.6).
 - A new test must be safe to run in parallel.
+- `ci.yml` (PR and `main`): typecheck, lint, format check, Chromium tests. `cross-browser.yml` (`main`, nightly, manual): Chromium, Firefox and WebKit with blob reports, merged into one HTML report. The merged report is published to GitHub Pages from `main` only: https://matyusmilan.github.io/web-ui-testing/. PR reports stay artifacts.
+- Pin actions to commit SHAs with a version comment. Dependabot updates them.
 
 ## Documentation
 
