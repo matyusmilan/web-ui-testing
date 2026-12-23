@@ -5,7 +5,7 @@ UI-only Playwright test automation for https://automationexercise.com/. Authorit
 ## Location
 
 - Working root: `/home/milan/kiro/web_UI_testing/`
-- GitHub: `git@github.com:matyusmilan/web-ui-testing.git` (private, `matyusmilan`), SSH auth
+- GitHub: `git@github.com:matyusmilan/web-ui-testing.git` (public, `matyusmilan`), SSH auth
 - Branch: `main`. Backlog: GitHub issues (label `priority: low` for later work)
 
 ## Language
