@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: '30 2 * * *'
   workflow_dispatch:
+  # Validates changes to this workflow on a pull request, before it exists on the default branch.
+  pull_request:
+    paths:
+      - .github/workflows/cross-browser.yml
 
 permissions:
   contents: read
